@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import data from '../data/data.json'
+import { motion } from "motion/react"
 
 const Home = () => {
   return (
@@ -7,7 +8,8 @@ const Home = () => {
       <div className="max-w-[1360px] w-[95%] mx-auto columns-4 gap-10 max-[1384px]:columns-3 max-md:columns-2 max-sm:columns-1">
         {
           data.map(e => (
-            <Link key={e.name}  to={`/details/${e.name}`}>
+            <motion.div key={e.name} initial={{opacity: 0.4, scale: 0.8}} whileInView={{opacity: 1, scale:1}} transition={{duration:1}}>
+              <Link  to={`/details/${e.name}`}>
               <div className='relative group hover:cursor-pointer'>
                 <img
                   src={e.images.thumbnail}
@@ -21,6 +23,7 @@ const Home = () => {
                 </div>
               </div>
             </Link>
+            </motion.div>
           ))
         }
       </div>

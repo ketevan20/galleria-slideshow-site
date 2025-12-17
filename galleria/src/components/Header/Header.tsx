@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { Link, useLocation } from "react-router-dom"
+import { motion } from "motion/react"
 
 const Header = () => {
   const location = useLocation();
@@ -20,7 +21,8 @@ const Header = () => {
       max-w-[1360px] w-[95%]
       mx-auto my-10
       pb-10
-      border-b border-b-[rgba(0,0,0,0.2)] 
+      relative
+      overflow-hidden
       flex items-center justify-between
       max-md:mt-[30px] max-md:my-6 max-md:pb-6
     ">
@@ -36,6 +38,9 @@ const Header = () => {
       <Link to={path}>
         <p className="text-[rgba(125,125,125,1)] font-bold text-[12px] leading-[125%] tracking-[2.5px] hover:text-[rgba(0,0,0,1)] hover:cursor-pointer max-sm:text-[9px] max-sm:tracking-[2px]">{path == "/" ? "STOP SLIDESHOW" : "START SLIDESHOW"}</p>
       </Link>
+
+      <motion.div initial={{translateX: "100%"}} animate={{translateX: "0%"}} transition={{duration: 1.5, ease: "easeInOut"}} className="absolute bottom-0 right-0 w-[50%] h-px bg-[rgba(0,0,0,0.2)]"></motion.div>
+      <motion.div initial={{translateX: "-100%"}} animate={{translateX: "0%"}} transition={{duration: 1.5, ease: "easeInOut"}} className="absolute bottom-0 left-0 w-[50%] h-px bg-[rgba(0,0,0,0.2)]"></motion.div>
 
     </header>
 

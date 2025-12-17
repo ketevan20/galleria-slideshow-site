@@ -4,7 +4,7 @@ import data from "../data/data.json"
 import Modal from 'react-modal';
 import { useState } from "react";
 import { useSwipeable } from "react-swipeable";
-
+import { motion } from "motion/react"
 
 const Detail = () => {
   const { name } = useParams();
@@ -34,7 +34,7 @@ const Detail = () => {
   });
 
   return (
-    <div {...handlers} className="w-full h-full relative">
+    <div {...handlers} className="w-full h-full relative" >
       <Modal
         isOpen={isOpen}
         onRequestClose={() => setIsOpen(false)}
@@ -58,7 +58,7 @@ const Detail = () => {
           }
         }}
         >
-          <div className={'flex flex-col gap-8 items-center justify-center'}>
+          <motion.div initial={{ opacity: 0, scale: 0 }} animate={{ opacity: 1, scale: 1 }} transition={{duration: 2, ease: [0.22, 1, 0.36, 1]}} className={'flex flex-col gap-8 items-center justify-center'}>
           <button 
             onClick={() => setIsOpen(false)}
             className="
@@ -72,15 +72,15 @@ const Detail = () => {
             alt="" 
             className="object-contain"
           />
-        </div>
+        </motion.div>
 
       </Modal>
 
-      <div className="w-[95%] max-w-[1360px] mx-auto my-20 flex gap-9 max-xl:flex-col max-sm:my-6">
+      <motion.div key={currentArtwork?.id} initial={{opacity: 0, scale: 0.95}} animate={{opacity: 1, scale: 1}} transition={{duration:1}} className="w-[95%] max-w-[1360px] mx-auto my-20 flex gap-9 max-xl:flex-col max-sm:my-6">
         
         <div className="flex-1 h-[624px] relative">
           <div className="relative w-[475px] max-sm:w-full">
-            <img className="w-full" src={currentArtwork?.images.hero.large} alt="" />
+            <motion.img key={currentArtwork?.id} initial={{opacity: 0, scale: 0.95}} animate={{opacity: 1, scale: 1}} transition={{duration:2}} className="w-full" src={currentArtwork?.images.hero.large} alt="" />
             <button onClick={() => setIsOpen(true)} className="
               absolute bottom-4 left-4
               flex gap-4 items-center
@@ -110,7 +110,7 @@ const Detail = () => {
             <a href={currentArtwork?.source} target="_blank" className="text-[9px] font-bold leading-[125%] tracking-[2px] max-xl:mt-16 hover:text-black">Go To Source</a>
           </div>
         </div>
-      </div>
+      </motion.div>
       
       <Footer />
     </div>
@@ -119,19 +119,4 @@ const Detail = () => {
 
 export default Detail
 
-{/* <div className="w-[95%] max-w-[1360px] h-full my-20 mx-auto relative">
-
-        <div className="relative h-full">
-          <img className="w-[475px] y-[560px]" src={currentArtwork?.images.hero.large} alt="" />
-          <div className="absolute top-0 left-[403px] w-[445px] h-auto bg-white pl-[65px] pb-16">
-            <p className="text-black font-bold text-[56px] leading-[115%] tracking-0 max-sm:text-[24px]">{currentArtwork?.name}</p>
-            <p className="text-[rgba(125,125,125,1)] font-normal leading-[135%] mt-6">{currentArtwork?.artist.name}</p>
-          </div>
-          <img className="absolute left-[499px] bottom-0 translate-y-[50%]" src={currentArtwork?.artist.image} alt="" />
-        </div>
-
-        <div className="absolute right-0 top-0 w-[476px]">
-          <p className="text-[rgba(243,243,243,1)] text-[200px] font-bold leading-[100%] tracking-[-0.2px]">{currentArtwork?.year}</p>
-          <p>{currentArtwork?.description}</p>
-        </div>
-      </div> */}
+//motion.p initial="hidden" animate="visible" transition={{staggerChildren: 0.05}} className="text-[14px] font-bold leading-[200%] tracking-[-0.25px]">{currentArtwork?.description.split("").map((char, index) => <motion.span key={index} variants={{hidden: { opacity: 0, y: 20 },visible: { opacity: 1, y: 0 },}} transition={{ duration: 0.01, ease: "easeOut"}} className="inline-block">{char === " " ? "\u00A0" : char}</motion.span>)}</motion.p>
